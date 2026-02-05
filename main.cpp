@@ -3,14 +3,14 @@ using namespace std;
 
 class Calculator {							
 
-private:										
+public:										
 
 	int firstNumber;						
 	int secondNumber;
 	int result;
 	char operation;							
 
-	void getX() {				    
+	void getFirstNumber() {				    
 		cout << "Enter First Number: ";		
 		cin >> firstNumber;					
 	}
