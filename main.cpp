@@ -1,18 +1,18 @@
 ﻿#include <iostream>
 using namespace std;
 
-class Calculator {							
+class Calculator {
 
-public:										
+public:
 
-	int firstNumber;						
+	int firstNumber;
 	int secondNumber;
 	int result;
-	char operation;							
+	char operation;
 
-	void getFirstNumber() {				    
-		cout << "Enter First Number: ";		
-		cin >> firstNumber;					
+	void getFirstNumber() {
+		cout << "Enter First Number: ";
+		cin >> firstNumber;
 	}
 
 	void getSecondNumber() {
@@ -37,7 +37,7 @@ public:
 		}
 
 		else if (operation == '+') {
-			int result = firstNumber + secondNumber; 
+			int result = firstNumber + secondNumber;
 			cout << "Result is: " << firstNumber << " + " << secondNumber << " = " << result;
 		}
 
