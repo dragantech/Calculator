@@ -1,60 +1,58 @@
 ﻿#include <iostream>
+#include <sstream>
+#include <string>
 using namespace std;
 
-class Calculator {
-
-public:
-
-	int firstNumber;
-	int secondNumber;
-	int result;
-	char operation;
-
-	void getFirstNumber() {
-		cout << "Enter First Number: ";
-		cin >> firstNumber;
-	}
-
-	void getSecondNumber() {
-		cout << "Enter Second Number: ";
-		cin >> secondNumber;
-	}
-
-	void getOperation() {
-		cout << "Choose operation: (* , / , + , -): ";
-		cin >> operation;
-	}
-
-	void calculation() {
-		if (operation == '*') {
-			int result = firstNumber * secondNumber;
-			cout << "Result is: " << firstNumber << " x " << secondNumber << " = " << result;
-
-		}
-		else if (operation == '/') {
-			int result = firstNumber / secondNumber;
-			cout << "Result is: " << firstNumber << " / " << secondNumber << " = " << result;
-		}
-
-		else if (operation == '+') {
-			int result = firstNumber + secondNumber;
-			cout << "Result is: " << firstNumber << " + " << secondNumber << " = " << result;
-		}
-
-		else if (operation == '-') {
-			int result = firstNumber - secondNumber;
-			cout << "Result is: " << firstNumber << " - " << secondNumber << " = " << result;
-		}
-	}
-};
-
 int main() {
-	Calculator calculator;
 
-	calculator.getFirstNumber();
-	calculator.getSecondNumber();
-	calculator.getOperation();
-	calculator.calculation();
+	string input;										// create variable for input
+	cout << "Enter the expression: (eg: 5 + 10): ";		// display message to the user
+	getline(cin, input);								// read the line
+
+
+	double firstNumber, secondNumber, result;			// create variables for numbers
+	char   operation;									// create variable for operation
+
+	stringstream ss(input);								// create standard string variable
+
+	if (ss >> firstNumber >> operation >> secondNumber) {
+
+		// validate if the operator is valid
+		if (operation == '+' || operation == '-' || operation == '*' || operation == '/') {
+
+			cout << "First Number is: "  << firstNumber  << endl;
+			cout << "Operator is: "		 << operation << endl;
+			cout << "Second Number is: " << secondNumber << endl;
+		}
+
+}
+	else {
+
+		cout << "Invalid expression";
+		return 1;
+		
+	}
+
+
+	// calculator logic
+	if (operation == '+') {
+		result = firstNumber + secondNumber;
+	}
+
+	else if (operation == '-') {
+		result = firstNumber - secondNumber;
+	}
+
+	else if (operation == '*') {
+		result = firstNumber * secondNumber;
+	}
+
+	else if (operation == '/') {
+		result = firstNumber / secondNumber;
+	}
+
+
+	cout << "Final Result is: " << result;
 
 	return 0;
 
